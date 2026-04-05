@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- App display name -->
+  <key>CFBundleDisplayName</key>
+  <string>Weatherman</string>
+
+  <key>CFBundleName</key>
+  <string>weatherman</string>
+
+  <key>CFBundleIdentifier</key>
+  <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+
+  <key>CFBundleVersion</key>
+  <string>$(FLUTTER_BUILD_NUMBER)</string>
+
+  <key>CFBundleShortVersionString</key>
+  <string>$(FLUTTER_BUILD_NAME)</string>
+
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+
+  <key>CFBundleSignature</key>
+  <string>????</string>
+
+  <key>CFBundleExecutable</key>
+  <string>$(EXECUTABLE_NAME)</string>
+
+  <key>LSRequiresIPhoneOS</key>
+  <true/>
+
+  <key>UILaunchStoryboardName</key>
+  <string>LaunchScreen</string>
+
+  <key>UIMainStoryboardFile</key>
+  <string>Main</string>
+
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+
+  <!-- ── BACKGROUND MODES ─────────────────────────────────────────────────
+       'fetch' enables BGAppRefreshTask which flutter_background_fetch uses.
+       iOS will call our registered task at approximately 3-hour intervals.
+       The OS may delay tasks in Low Power Mode or when usage patterns suggest
+       the app is not being used frequently.
+  ─────────────────────────────────────────────────────────────────────── -->
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>fetch</string>
+    <string>processing</string>
+  </array>
+
+  <!-- ── PERMITTED BACKGROUND TASK IDs ──────────────────────────────────── -->
+  <key>BGTaskSchedulerPermittedIdentifiers</key>
+  <array>
+    <string>com.transistorsoft.fetch</string>
+    <string>com.weatherman.app.weather_check</string>
+  </array>
+
+  <!-- ── NETWORK ─────────────────────────────────────────────────────────── -->
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <!-- Open-Meteo uses HTTPS; this is just a safety net for dev builds -->
+    <key>NSAllowsArbitraryLoads</key>
+    <false/>
+  </dict>
+
+  <!-- ── NOTIFICATIONS ───────────────────────────────────────────────────── -->
+  <!-- flutter_local_notifications handles permission prompts at runtime -->
+
+</dict>
+</plist>

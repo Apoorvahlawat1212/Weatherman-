@@ -1,0 +1,67 @@
+name: weatherman
+description: Local weather risk monitor with smart notifications.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Local database (type-safe SQLite)
+  drift: ^2.18.0
+  drift_flutter: ^0.2.0
+  sqlite3_flutter_libs: ^0.5.24
+  path_provider: ^2.1.3
+  path: ^1.9.0
+
+  # Preferences (tracker toggle, thresholds)
+  shared_preferences: ^2.2.3
+
+  # Networking
+  dio: ^5.4.3+1
+  retrofit: ^4.1.0
+
+  # Serialization
+  json_annotation: ^4.9.0
+
+  # Background fetch (wraps BGAppRefreshTask on iOS)
+  flutter_background_fetch: ^1.2.4
+
+  # Local notifications
+  flutter_local_notifications: ^17.2.2
+
+  # Timezone support for notifications
+  timezone: ^0.9.4
+  flutter_timezone: ^2.0.0
+
+  # Connectivity check
+  connectivity_plus: ^6.0.3
+
+  # Intl for date formatting
+  intl: ^0.19.0
+
+  # Icons
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.9
+  drift_dev: ^2.18.0
+  riverpod_generator: ^2.4.3
+  retrofit_generator: ^8.1.0
+  json_serializable: ^6.8.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
